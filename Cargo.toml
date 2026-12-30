@@ -1,0 +1,1214 @@
+[package]
+name = "superduperhyperfastllm"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+rusqlite = { version = "0.37", features = ["bundled"] }
+flate2 = "1"
+zstd = "0.13"
+brotli = "8"
+lz4_flex = "0.11"
+snap = "1"
+base64 = "0.22"
+data-encoding = "2"
+bs58 = "0.5"
+crc32fast = "1"
+sha3 = "0.10"
+blake2 = "0.10"
+ripemd = "0.1"
+sha1 = "0.10"
+md-5 = "0.10"
+rmp-serde = "1"
+ciborium = "0.2"
+serde_yaml = "0.9"
+ron = "0.10"
+postcard = { version = "1", features = ["alloc"] }
+indicatif = "0.18"
+humantime = "2"
+num-format = "0.4"
+unicode-normalization = "0.1"
+unicode-script = "0.5"
+anyhow = "1"
+blake3 = "1"
+chrono = "0.4"
+clap = { version = "4", features = ["derive"] }
+comfy-table = "7"
+csv = "1"
+hex = "0.4"
+itertools = "0.14"
+rayon = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+toml = "0.9"
+unicode-segmentation = "1"
+unicode-width = "0.2"
+uuid = { version = "1", features = ["v4"] }
+
+[dev-dependencies]
+assert_cmd = "2"
+proptest = "1"
+tempfile = "3"
+
+# Dependencies are intentionally excessive and shared across examples.
+[lints.cargo]
+unused_dependencies = "allow"
+
+# Procurement catalogue
+[features]
+default = []
+enterprise = ["graphics", "cloud", "internet", "science", "bureaucracy", "runtime"]
+graphics = [
+    "dep:bevy",
+    "dep:wgpu",
+    "dep:naga",
+    "dep:egui",
+    "dep:eframe",
+    "dep:iced",
+    "dep:image",
+    "dep:imageproc",
+    "dep:gif",
+    "dep:png",
+    "dep:tiff",
+    "dep:jpeg-decoder",
+    "dep:webp",
+    "dep:resvg",
+    "dep:usvg",
+    "dep:tiny-skia",
+    "dep:fontdue",
+    "dep:cosmic-text",
+    "dep:plotters",
+    "dep:palette",
+    "dep:pixels",
+    "dep:winit",
+    "dep:glutin",
+    "dep:glium",
+    "dep:ash",
+    "dep:vulkano",
+    "dep:three-d",
+    "dep:kiss3d",
+    "dep:ratatui",
+    "dep:crossterm",
+    "dep:minifb",
+    "dep:macroquad",
+]
+cloud = [
+    "dep:aws-config",
+    "dep:aws-sdk-s3",
+    "dep:aws-sdk-sqs",
+    "dep:aws-sdk-dynamodb",
+    "dep:aws-sdk-lambda",
+    "dep:aws-sdk-cloudwatch",
+    "dep:aws-sdk-ec2",
+    "dep:aws-sdk-iam",
+    "dep:aws-sdk-rds",
+    "dep:aws-sdk-sns",
+    "dep:aws-sdk-sts",
+    "dep:azure_core",
+    "dep:object_store",
+    "dep:google-cloud-storage",
+    "dep:kube",
+    "dep:k8s-openapi",
+    "dep:bollard",
+    "dep:openssh",
+    "dep:ssh2",
+    "dep:redis",
+    "dep:lapin",
+    "dep:async-nats",
+    "dep:pulsar",
+    "dep:rdkafka",
+    "dep:mongodb",
+    "dep:sqlx",
+    "dep:diesel",
+    "dep:tokio-postgres",
+    "dep:deadpool-postgres",
+    "dep:sea-orm",
+    "dep:surrealdb",
+]
+internet = [
+    "dep:actix-web",
+    "dep:axum",
+    "dep:rocket",
+    "dep:warp",
+    "dep:tower",
+    "dep:tower-http",
+    "dep:hyper",
+    "dep:reqwest",
+    "dep:ureq",
+    "dep:surf",
+    "dep:async-std",
+    "dep:tokio",
+    "dep:futures",
+    "dep:smol",
+    "dep:hyper-util",
+    "dep:http",
+    "dep:http-body",
+    "dep:url",
+    "dep:mime",
+    "dep:cookie",
+    "dep:scraper",
+    "dep:ammonia",
+    "dep:html5ever",
+    "dep:kuchiki",
+    "dep:lol_html",
+    "dep:feed-rs",
+    "dep:reqwest-middleware",
+    "dep:tonic",
+    "dep:prost",
+    "dep:quinn",
+    "dep:h3",
+    "dep:libp2p",
+    "dep:tungstenite",
+    "dep:tokio-tungstenite",
+    "dep:graphql_client",
+    "dep:async-graphql",
+    "dep:lettre",
+    "dep:trust-dns-resolver",
+    "dep:octocrab",
+    "dep:serenity",
+    "dep:teloxide",
+]
+science = [
+    "dep:polars",
+    "dep:datafusion",
+    "dep:parquet",
+    "dep:arrow",
+    "dep:ndarray",
+    "dep:nalgebra",
+    "dep:glam",
+    "dep:num",
+    "dep:num-bigint",
+    "dep:num-complex",
+    "dep:num-rational",
+    "dep:statrs",
+    "dep:rand",
+    "dep:rand_distr",
+    "dep:petgraph",
+    "dep:pathfinding",
+    "dep:geo",
+    "dep:geojson",
+    "dep:geozero",
+    "dep:proj4rs",
+    "dep:rstar",
+    "dep:delaunator",
+    "dep:sprs",
+    "dep:rustfft",
+    "dep:realfft",
+    "dep:faer",
+    "dep:linfa",
+    "dep:smartcore",
+    "dep:candle-core",
+    "dep:candle-nn",
+    "dep:burn",
+    "dep:tract-onnx",
+    "dep:tokenizers",
+    "dep:hf-hub",
+    "dep:fastembed",
+    "dep:text-splitter",
+    "dep:tiktoken-rs",
+]
+bureaucracy = [
+    "dep:tracing",
+    "dep:tracing-subscriber",
+    "dep:log",
+    "dep:env_logger",
+    "dep:fern",
+    "dep:slog",
+    "dep:opentelemetry",
+    "dep:opentelemetry_sdk",
+    "dep:prometheus",
+    "dep:metrics",
+    "dep:sentry",
+    "dep:color-eyre",
+    "dep:thiserror",
+    "dep:miette",
+    "dep:config",
+    "dep:dotenvy",
+    "dep:directories",
+    "dep:glob",
+    "dep:walkdir",
+    "dep:ignore",
+    "dep:regex",
+    "dep:fancy-regex",
+    "dep:pest",
+    "dep:nom",
+    "dep:chumsky",
+    "dep:syn",
+    "dep:quote",
+    "dep:proc-macro2",
+    "dep:prettyplease",
+    "dep:handlebars",
+    "dep:tera",
+    "dep:minijinja",
+    "dep:pulldown-cmark",
+    "dep:comrak",
+    "dep:typst",
+    "dep:typst-pdf",
+    "dep:printpdf",
+    "dep:lopdf",
+    "dep:calamine",
+    "dep:rust_xlsxwriter",
+    "dep:quick-xml",
+    "dep:zip",
+    "dep:tar",
+    "dep:bzip2",
+    "dep:xz2",
+    "dep:notify",
+    "dep:sysinfo",
+    "dep:dialoguer",
+    "dep:rustyline",
+    "dep:console",
+]
+runtime = [
+    "dep:wasmtime",
+    "dep:wasmtime-wasi",
+    "dep:wasmer",
+    "dep:wasmparser",
+    "dep:wat",
+    "dep:mlua",
+    "dep:rhai",
+    "dep:boa_engine",
+    "dep:wasm-encoder",
+    "dep:pyo3",
+    "dep:jni",
+    "dep:wasm-bindgen",
+    "dep:web-sys",
+    "dep:nix",
+    "dep:libc",
+    "dep:windows",
+    "dep:crossbeam",
+    "dep:parking_lot",
+    "dep:dashmap",
+    "dep:arc-swap",
+    "dep:flume",
+    "dep:async-channel",
+    "dep:async-lock",
+    "dep:async-trait",
+    "dep:smallvec",
+    "dep:arrayvec",
+    "dep:bytes",
+    "dep:slotmap",
+    "dep:bitvec",
+    "dep:indexmap",
+    "dep:hashbrown",
+    "dep:im",
+    "dep:lru",
+    "dep:moka",
+    "dep:bumpalo",
+    "dep:once_cell",
+    "dep:pin-project",
+]
+
+[dependencies.bevy]
+version = "=0.20.1"
+optional = true
+
+[dependencies.wgpu]
+version = "=31.0.1"
+optional = true
+
+[dependencies.naga]
+version = "=31.0.1"
+optional = true
+
+[dependencies.egui]
+version = "=0.38.1"
+optional = true
+
+[dependencies.eframe]
+version = "=0.38.1"
+optional = true
+
+[dependencies.iced]
+version = "=0.14.0"
+optional = true
+
+[dependencies.image]
+version = "=0.25.10"
+optional = true
+
+[dependencies.imageproc]
+version = "=0.27.0"
+optional = true
+
+[dependencies.gif]
+version = "=0.14.2"
+optional = true
+
+[dependencies.png]
+version = "=0.18.1"
+optional = true
+
+[dependencies.tiff]
+version = "=0.11.3"
+optional = true
+
+[dependencies.jpeg-decoder]
+version = "=0.3.2"
+optional = true
+
+[dependencies.webp]
+version = "=0.3.1"
+optional = true
+
+[dependencies.resvg]
+version = "=0.51.0"
+optional = true
+
+[dependencies.usvg]
+version = "=0.51.0"
+optional = true
+
+[dependencies.tiny-skia]
+version = "=0.12.0"
+optional = true
+
+[dependencies.fontdue]
+version = "=0.9.5"
+optional = true
+
+[dependencies.cosmic-text]
+version = "=0.19.0"
+optional = true
+
+[dependencies.plotters]
+version = "=0.3.7"
+optional = true
+
+[dependencies.palette]
+version = "=0.7.7"
+optional = true
+
+[dependencies.pixels]
+version = "=0.17.2"
+optional = true
+
+[dependencies.winit]
+version = "=0.30.13"
+optional = true
+
+[dependencies.glutin]
+version = "=0.32.3"
+optional = true
+
+[dependencies.glium]
+version = "=0.36.0"
+optional = true
+
+[dependencies.ash]
+version = "=0.38.0"
+optional = true
+
+[dependencies.vulkano]
+version = "=0.35.2"
+optional = true
+
+[dependencies.three-d]
+version = "=0.19.0"
+optional = true
+
+[dependencies.kiss3d]
+version = "=0.47.0"
+optional = true
+
+[dependencies.ratatui]
+version = "=0.30.2"
+optional = true
+
+[dependencies.crossterm]
+version = "=0.29.0"
+optional = true
+
+[dependencies.minifb]
+version = "=0.29.1"
+optional = true
+
+[dependencies.macroquad]
+version = "=0.4.16"
+optional = true
+
+[dependencies.aws-config]
+version = "=1.15.1"
+optional = true
+
+[dependencies.aws-sdk-s3]
+version = "=1.168.0"
+optional = true
+
+[dependencies.aws-sdk-sqs]
+version = "=1.128.0"
+optional = true
+
+[dependencies.aws-sdk-dynamodb]
+version = "=1.146.0"
+optional = true
+
+[dependencies.aws-sdk-lambda]
+version = "=1.169.0"
+optional = true
+
+[dependencies.aws-sdk-cloudwatch]
+version = "=1.151.0"
+optional = true
+
+[dependencies.aws-sdk-ec2]
+version = "=1.294.0"
+optional = true
+
+[dependencies.aws-sdk-iam]
+version = "=1.147.0"
+optional = true
+
+[dependencies.aws-sdk-rds]
+version = "=1.173.0"
+optional = true
+
+[dependencies.aws-sdk-sns]
+version = "=1.130.0"
+optional = true
+
+[dependencies.aws-sdk-sts]
+version = "=1.136.0"
+optional = true
+
+[dependencies.azure_core]
+version = "=1.1.0"
+optional = true
+
+[dependencies.object_store]
+version = "=0.14.3"
+optional = true
+
+[dependencies.google-cloud-storage]
+version = "=1.23.0"
+optional = true
+
+[dependencies.kube]
+version = "=5.3.0"
+optional = true
+
+[dependencies.k8s-openapi]
+version = "=0.29.0"
+optional = true
+features = ["latest"]
+
+[dependencies.bollard]
+version = "=0.22.0"
+optional = true
+
+[dependencies.openssh]
+version = "=0.11.6"
+optional = true
+
+[dependencies.ssh2]
+version = "=0.9.7"
+optional = true
+
+[dependencies.redis]
+version = "=1.8.6"
+optional = true
+
+[dependencies.lapin]
+version = "=4.13.1"
+optional = true
+
+[dependencies.async-nats]
+version = "=0.53.0"
+optional = true
+
+[dependencies.pulsar]
+version = "=6.9.1"
+optional = true
+
+[dependencies.rdkafka]
+version = "=0.40.0"
+optional = true
+
+[dependencies.mongodb]
+version = "=3.11.0"
+optional = true
+
+[dependencies.sqlx]
+version = "=0.9.1"
+optional = true
+
+[dependencies.diesel]
+version = "=2.4.1"
+optional = true
+
+[dependencies.tokio-postgres]
+version = "=0.7.19"
+optional = true
+
+[dependencies.deadpool-postgres]
+version = "=0.15.0"
+optional = true
+
+[dependencies.sea-orm]
+version = "=2.0.4"
+optional = true
+
+[dependencies.surrealdb]
+version = "=4.1.5"
+optional = true
+
+[dependencies.actix-web]
+version = "=4.25.2"
+optional = true
+
+[dependencies.axum]
+version = "=0.8.9"
+optional = true
+
+[dependencies.rocket]
+version = "=0.5.5"
+optional = true
+
+[dependencies.warp]
+version = "=0.4.4"
+optional = true
+
+[dependencies.tower]
+version = "=0.5.3"
+optional = true
+
+[dependencies.tower-http]
+version = "=0.7.1"
+optional = true
+
+[dependencies.hyper]
+version = "=1.13.1"
+optional = true
+
+[dependencies.reqwest]
+version = "=0.13.6"
+optional = true
+
+[dependencies.ureq]
+version = "=3.6.1"
+optional = true
+
+[dependencies.surf]
+version = "=2.3.2"
+optional = true
+
+[dependencies.async-std]
+version = "=1.13.2"
+optional = true
+
+[dependencies.tokio]
+version = "=1.55.1"
+optional = true
+
+[dependencies.futures]
+version = "=0.3.34"
+optional = true
+
+[dependencies.smol]
+version = "=2.0.2"
+optional = true
+
+[dependencies.hyper-util]
+version = "=0.1.23"
+optional = true
+
+[dependencies.http]
+version = "=1.6.0"
+optional = true
+
+[dependencies.http-body]
+version = "=1.1.0"
+optional = true
+
+[dependencies.url]
+version = "=2.5.9"
+optional = true
+
+[dependencies.mime]
+version = "=0.3.18"
+optional = true
+
+[dependencies.cookie]
+version = "=0.18.4"
+optional = true
+
+[dependencies.scraper]
+version = "=0.29.0"
+optional = true
+
+[dependencies.ammonia]
+version = "=4.2.8"
+optional = true
+
+[dependencies.html5ever]
+version = "=0.40.1"
+optional = true
+
+[dependencies.kuchiki]
+version = "=0.8.1"
+optional = true
+
+[dependencies.lol_html]
+version = "=3.0.3"
+optional = true
+
+[dependencies.feed-rs]
+version = "=3.1.1"
+optional = true
+
+[dependencies.reqwest-middleware]
+version = "=0.5.2"
+optional = true
+
+[dependencies.tonic]
+version = "=0.14.11"
+optional = true
+
+[dependencies.prost]
+version = "=0.14.6"
+optional = true
+
+[dependencies.quinn]
+version = "=0.11.12"
+optional = true
+
+[dependencies.h3]
+version = "=0.0.9"
+optional = true
+
+[dependencies.libp2p]
+version = "=0.56.0"
+optional = true
+
+[dependencies.tungstenite]
+version = "=0.30.0"
+optional = true
+
+[dependencies.tokio-tungstenite]
+version = "=0.30.0"
+optional = true
+
+[dependencies.graphql_client]
+version = "=0.16.1"
+optional = true
+
+[dependencies.async-graphql]
+version = "=7.2.1"
+optional = true
+
+[dependencies.lettre]
+version = "=0.11.27"
+optional = true
+
+[dependencies.trust-dns-resolver]
+version = "=0.23.2"
+optional = true
+
+[dependencies.octocrab]
+version = "=0.55.7"
+optional = true
+
+[dependencies.serenity]
+version = "=0.12.5"
+optional = true
+
+[dependencies.teloxide]
+version = "=0.17.0"
+optional = true
+
+[dependencies.polars]
+version = "=0.55.2"
+optional = true
+
+[dependencies.datafusion]
+version = "=25.0.0"
+optional = true
+
+[dependencies.parquet]
+version = "=60.3.0"
+optional = true
+
+[dependencies.arrow]
+version = "=60.3.0"
+optional = true
+
+[dependencies.ndarray]
+version = "=0.17.2"
+optional = true
+
+[dependencies.nalgebra]
+version = "=0.35.0"
+optional = true
+
+[dependencies.glam]
+version = "=0.34.4"
+optional = true
+
+[dependencies.num]
+version = "=0.4.3"
+optional = true
+
+[dependencies.num-bigint]
+version = "=0.5.1"
+optional = true
+
+[dependencies.num-complex]
+version = "=0.4.6"
+optional = true
+
+[dependencies.num-rational]
+version = "=0.4.2"
+optional = true
+
+[dependencies.statrs]
+version = "=0.19.1"
+optional = true
+
+[dependencies.rand]
+version = "=0.10.5"
+optional = true
+
+[dependencies.rand_distr]
+version = "=0.6.0"
+optional = true
+
+[dependencies.petgraph]
+version = "=0.8.3"
+optional = true
+
+[dependencies.pathfinding]
+version = "=4.18.1"
+optional = true
+
+[dependencies.geo]
+version = "=0.34.0"
+optional = true
+
+[dependencies.geojson]
+version = "=1.0.0"
+optional = true
+
+[dependencies.geozero]
+version = "=0.15.1"
+optional = true
+
+[dependencies.proj4rs]
+version = "=0.3.1"
+optional = true
+
+[dependencies.rstar]
+version = "=0.14.0"
+optional = true
+
+[dependencies.delaunator]
+version = "=1.1.0"
+optional = true
+
+[dependencies.sprs]
+version = "=0.11.2"
+optional = true
+
+[dependencies.rustfft]
+version = "=6.4.1"
+optional = true
+
+[dependencies.realfft]
+version = "=3.5.1"
+optional = true
+
+[dependencies.faer]
+version = "=0.24.4"
+optional = true
+
+[dependencies.linfa]
+version = "=0.9.0"
+optional = true
+
+[dependencies.smartcore]
+version = "=0.10.1"
+optional = true
+
+[dependencies.candle-core]
+version = "=0.11.1"
+optional = true
+
+[dependencies.candle-nn]
+version = "=0.11.1"
+optional = true
+
+[dependencies.burn]
+version = "=0.22.1"
+optional = true
+
+[dependencies.tract-onnx]
+version = "=0.23.12"
+optional = true
+
+[dependencies.tokenizers]
+version = "=0.23.2"
+optional = true
+
+[dependencies.hf-hub]
+version = "=1.0.0"
+optional = true
+
+[dependencies.fastembed]
+version = "=7.8.2"
+optional = true
+
+[dependencies.text-splitter]
+version = "=0.33.6"
+optional = true
+
+[dependencies.tiktoken-rs]
+version = "=0.12.1"
+optional = true
+
+[dependencies.tracing]
+version = "=0.1.45"
+optional = true
+
+[dependencies.tracing-subscriber]
+version = "=0.3.24"
+optional = true
+
+[dependencies.log]
+version = "=0.4.35"
+optional = true
+
+[dependencies.env_logger]
+version = "=0.11.13"
+optional = true
+
+[dependencies.fern]
+version = "=0.7.1"
+optional = true
+
+[dependencies.slog]
+version = "=2.8.3"
+optional = true
+
+[dependencies.opentelemetry]
+version = "=0.33.1"
+optional = true
+
+[dependencies.opentelemetry_sdk]
+version = "=0.33.1"
+optional = true
+
+[dependencies.prometheus]
+version = "=0.14.0"
+optional = true
+
+[dependencies.metrics]
+version = "=0.25.1"
+optional = true
+
+[dependencies.sentry]
+version = "=0.49.6"
+optional = true
+
+[dependencies.color-eyre]
+version = "=0.6.5"
+optional = true
+
+[dependencies.thiserror]
+version = "=2.0.27"
+optional = true
+
+[dependencies.miette]
+version = "=7.6.0"
+optional = true
+
+[dependencies.config]
+version = "=0.15.27"
+optional = true
+
+[dependencies.dotenvy]
+version = "=0.15.7"
+optional = true
+
+[dependencies.directories]
+version = "=6.0.0"
+optional = true
+
+[dependencies.glob]
+version = "=0.3.4"
+optional = true
+
+[dependencies.walkdir]
+version = "=3.1.1"
+optional = true
+
+[dependencies.ignore]
+version = "=0.4.35"
+optional = true
+
+[dependencies.regex]
+version = "=1.13.2"
+optional = true
+
+[dependencies.fancy-regex]
+version = "=0.22.0"
+optional = true
+
+[dependencies.pest]
+version = "=2.9.7"
+optional = true
+
+[dependencies.nom]
+version = "=8.0.0"
+optional = true
+
+[dependencies.chumsky]
+version = "=0.14.2"
+optional = true
+
+[dependencies.syn]
+version = "=3.0.12"
+optional = true
+
+[dependencies.quote]
+version = "=1.0.47"
+optional = true
+
+[dependencies.proc-macro2]
+version = "=1.0.113"
+optional = true
+
+[dependencies.prettyplease]
+version = "=0.3.2"
+optional = true
+
+[dependencies.handlebars]
+version = "=6.4.4"
+optional = true
+
+[dependencies.tera]
+version = "=2.4.0"
+optional = true
+
+[dependencies.minijinja]
+version = "=3.1.0"
+optional = true
+
+[dependencies.pulldown-cmark]
+version = "=0.13.6"
+optional = true
+
+[dependencies.comrak]
+version = "=1.5.0"
+optional = true
+
+[dependencies.typst]
+version = "=0.15.1"
+optional = true
+
+[dependencies.typst-pdf]
+version = "=0.15.1"
+optional = true
+
+[dependencies.printpdf]
+version = "=0.14.0"
+optional = true
+
+[dependencies.lopdf]
+version = "=0.48.0"
+optional = true
+
+[dependencies.calamine]
+version = "=0.41.0"
+optional = true
+
+[dependencies.rust_xlsxwriter]
+version = "=0.107.0"
+optional = true
+
+[dependencies.quick-xml]
+version = "=0.43.0"
+optional = true
+
+[dependencies.zip]
+version = "=9.10.1"
+optional = true
+
+[dependencies.tar]
+version = "=0.4.47"
+optional = true
+
+[dependencies.bzip2]
+version = "=0.6.1"
+optional = true
+
+[dependencies.xz2]
+version = "=0.1.7"
+optional = true
+
+[dependencies.notify]
+version = "=9.0.1"
+optional = true
+
+[dependencies.sysinfo]
+version = "=0.40.5"
+optional = true
+
+[dependencies.dialoguer]
+version = "=0.12.1"
+optional = true
+
+[dependencies.rustyline]
+version = "=19.0.0"
+optional = true
+
+[dependencies.console]
+version = "=0.16.8"
+optional = true
+
+[dependencies.wasmtime]
+version = "=52.0.1"
+optional = true
+
+[dependencies.wasmtime-wasi]
+version = "=52.0.1"
+optional = true
+
+[dependencies.wasmer]
+version = "=7.6.0"
+optional = true
+
+[dependencies.wasmparser]
+version = "=0.264.0"
+optional = true
+
+[dependencies.wat]
+version = "=1.264.0"
+optional = true
+
+[dependencies.mlua]
+version = "=0.12.3"
+optional = true
+
+[dependencies.rhai]
+version = "=1.28.0"
+optional = true
+
+[dependencies.boa_engine]
+version = "=0.20.0"
+optional = true
+
+[dependencies.wasm-encoder]
+version = "=0.264.0"
+optional = true
+
+[dependencies.pyo3]
+version = "=0.30.1"
+optional = true
+
+[dependencies.jni]
+version = "=0.22.5"
+optional = true
+
+[dependencies.wasm-bindgen]
+version = "=0.2.131"
+optional = true
+
+[dependencies.web-sys]
+version = "=0.3.108"
+optional = true
+
+[dependencies.nix]
+version = "=0.32.0"
+optional = true
+
+[dependencies.libc]
+version = "=0.2.192"
+optional = true
+
+[dependencies.windows]
+version = "=0.101.0"
+optional = true
+
+[dependencies.crossbeam]
+version = "=0.8.5"
+optional = true
+
+[dependencies.parking_lot]
+version = "=0.13.0"
+optional = true
+
+[dependencies.dashmap]
+version = "=6.2.1"
+optional = true
+
+[dependencies.arc-swap]
+version = "=1.9.5"
+optional = true
+
+[dependencies.flume]
+version = "=0.12.0"
+optional = true
+
+[dependencies.async-channel]
+version = "=2.5.0"
+optional = true
+
+[dependencies.async-lock]
+version = "=3.5.0"
+optional = true
+
+[dependencies.async-trait]
+version = "=0.1.95"
+optional = true
+
+[dependencies.smallvec]
+version = "=2.0.0"
+optional = true
+
+[dependencies.arrayvec]
+version = "=0.7.9"
+optional = true
+
+[dependencies.bytes]
+version = "=1.12.2"
+optional = true
+
+[dependencies.slotmap]
+version = "=1.1.1"
+optional = true
+
+[dependencies.bitvec]
+version = "=1.1.1"
+optional = true
+
+[dependencies.indexmap]
+version = "=2.15.0"
+optional = true
+
+[dependencies.hashbrown]
+version = "=0.17.2"
+optional = true
+
+[dependencies.im]
+version = "=15.1.0"
+optional = true
+
+[dependencies.lru]
+version = "=0.19.3"
+optional = true
+
+[dependencies.moka]
+version = "=0.12.16"
+optional = true
+
+[dependencies.bumpalo]
+version = "=3.20.4"
+optional = true
+
+[dependencies.once_cell]
+version = "=1.21.4"
+optional = true
+
+[dependencies.pin-project]
+version = "=1.2.0"
+optional = true
